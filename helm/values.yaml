@@ -1,0 +1,17 @@
+# Informations de base
+replicaCount: 2
+
+# Image de l'application
+image:
+  repository: nginx
+  tag: "1.28-alpine"
+  pullPolicy: IfNotPresent
+
+# Service
+service:
+  type: ClusterIP
+  port: 80
+
+# Configuration application
+config:
+  message: "Hello from Helm!"
