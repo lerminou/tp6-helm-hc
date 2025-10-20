@@ -1,0 +1,39 @@
+{{- if .Values.frontend.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.frontend.name }}
+  namespace: {{ .Values.global.namespace }}
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Frontend</title>
+        <style>
+            body { background: #3498db; color: white; padding: 50px; font-family: Arial; }
+            button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+            #response { margin-top: 20px; padding: 20px; background: rgba(255,255,255,0.1); }
+        </style>
+    </head>
+    <body>
+        <h1>{{ .Values.frontend.config.message }}</h1>
+        <p>Cette page appelle le backend</p>
+        <button onclick="callBackend()">Appeler Backend</button>
+        <div id="response"></div>
+        
+        <script>
+        function callBackend() {
+            fetch('{{ .Values.frontend.config.apiUrl }}')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('response').innerHTML = '<h3>Réponse du backend:</h3>' + data;
+                })
+                .catch(error => {
+                    document.getElementById('response').innerHTML = '<h3>Erreur:</h3>' + error;
+                });
+        }
+        </script>
+    </body>
+    </html>
+{{- end }}
